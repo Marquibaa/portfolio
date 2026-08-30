@@ -220,14 +220,17 @@ export default function Hero() {
               boxShadow: "rgba(20,22,26,0.3) 0px 1px 4px 0px",
               display: "flex",
               alignItems: "center",
-              gap: "var(--space-xs)",
+              gap: "var(--space-sm)",
             }}
           >
-            <span style={{ fontSize: "1.4rem" }}>⚡</span>
-            <div>
-              <p style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--color-ink-deep)", lineHeight: 1.2 }}>BTG Pactual</p>
-              <p style={{ fontSize: "0.7rem", color: "var(--color-steel)", lineHeight: 1.2 }}>Summer '26 Intern</p>
-            </div>
+            <Image
+              src="/Logo_BTGPactual_positiva.svg"
+              alt="BTG Pactual"
+              width={72}
+              height={24}
+              style={{ objectFit: "contain", display: "block" }}
+            />
+            <p style={{ fontSize: "0.7rem", color: "var(--color-steel)", lineHeight: 1.2, borderLeft: "1px solid var(--color-hairline)", paddingLeft: "var(--space-sm)" }}>Summer '26 Intern</p>
           </div>
 
 

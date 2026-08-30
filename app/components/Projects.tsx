@@ -1,6 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import agentLab from "@/app/assets/agent_lab.jpg";
+import roboticArm from "@/app/assets/robotic_arm.jpg";
+import thisPortfolio from "@/app/assets/this_portfolio.png";
 
 type Project = {
   title: string;
@@ -10,6 +13,8 @@ type Project = {
   repoUrl: string | null;
   imagePlaceholder: string;
   imageUrl?: string;
+  imageSrc?: Parameters<typeof Image>[0]["src"];
+  imageContain?: boolean;
 };
 
 const projects: Project[] = [
@@ -21,6 +26,7 @@ const projects: Project[] = [
     liveUrl: null,
     repoUrl: null,
     imagePlaceholder: "Agent Lab",
+    imageSrc: agentLab,
   },
   {
     title: "Financial Advisor Dashboard",
@@ -30,6 +36,8 @@ const projects: Project[] = [
     liveUrl: null,
     repoUrl: null,
     imagePlaceholder: "FA Dashboard",
+    imageUrl: "/Logo_BTGPactual_positiva.svg",
+    imageContain: true,
   },
   {
     title: "Newspaper Pactual",
@@ -39,16 +47,29 @@ const projects: Project[] = [
     liveUrl: null,
     repoUrl: null,
     imagePlaceholder: "Newspaper Pactual",
+    imageUrl: "/Logo_BTGPactual_positiva.svg",
+    imageContain: true,
   },
   {
-    title: "Your Next Project",
+    title: "This portfolio",
     description:
-      "Add your next project here. Open Projects.tsx and drop in the title, description, tags, and links.",
-    tags: ["Coming soon"],
+      "This online portfolio was made to display my experiecens and persona, built with Next.js + React framework. Deployed with GitHub pages.",
+    tags: ["Next.js", "Typescript"],
     liveUrl: null,
     repoUrl: null,
-    imagePlaceholder: "Your Project",
+    imagePlaceholder: "Portfolio",
+    imageSrc: thisPortfolio,
   },
+  {
+    title: "Robotic Arm",
+    description:
+      "Built in collaboration with ACM - Association of Computer Machinery, this project used Python AI libraries to communicate the real position of the user's arm to an Arduino, moving the 3d printed parts accordingly.",
+    tags: ["Python, Arduino, Machine Learning"],
+    liveUrl: null,
+    repoUrl: null,
+    imagePlaceholder: "Robotic Arm",
+    imageSrc: roboticArm,
+  }
 ];
 
 function ProjectCard({ project }: { project: Project }) {
@@ -86,12 +107,12 @@ function ProjectCard({ project }: { project: Project }) {
           overflow: "hidden",
         }}
       >
-        {project.imageUrl ? (
+        {project.imageSrc || project.imageUrl ? (
           <Image
-            src={project.imageUrl}
+            src={project.imageSrc ?? project.imageUrl!}
             alt={project.title}
             fill
-            style={{ objectFit: "cover" }}
+            style={{ objectFit: project.imageContain ? "contain" : "cover", padding: project.imageContain ? "24px" : undefined }}
             sizes="400px"
           />
         ) : (
