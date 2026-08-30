@@ -4,6 +4,7 @@ import Image from "next/image";
 import agentLab from "@/app/assets/agent_lab.jpg";
 import roboticArm from "@/app/assets/robotic_arm.jpg";
 import thisPortfolio from "@/app/assets/this_portfolio.png";
+import rentEscrow from "@/app/assets/rentescrow.png"
 
 type Project = {
   title: string;
@@ -56,7 +57,7 @@ const projects: Project[] = [
       "This online portfolio was made to display my experiecens and persona, built with Next.js + React framework. Deployed with GitHub pages.",
     tags: ["Next.js", "Typescript"],
     liveUrl: null,
-    repoUrl: null,
+    repoUrl: "https://github.com/Marquibaa/portfolio",
     imagePlaceholder: "Portfolio",
     imageSrc: thisPortfolio,
   },
@@ -64,11 +65,21 @@ const projects: Project[] = [
     title: "Robotic Arm",
     description:
       "Built in collaboration with ACM - Association of Computer Machinery, this project used Python AI libraries to communicate the real position of the user's arm to an Arduino, moving the 3d printed parts accordingly.",
-    tags: ["Python, Arduino, Machine Learning"],
+    tags: ["Python", "Arduino", "Machine Learning"],
     liveUrl: null,
-    repoUrl: null,
+    repoUrl: "https://github.com/acmatusf/Fall-2025-ACM-Project-Hub",
     imagePlaceholder: "Robotic Arm",
     imageSrc: roboticArm,
+  },
+  {
+    title: "Rent Escrow",
+    description:
+      "Before any transaction happens, the platform runs a Security Shield check powered by GoPlus to evaluate wallet risk. Once approved, funds are held in escrow and designed to preserve value through a guaranteed 3% yield mechanism during the holding period.",
+    tags: ["Financial", "Solidity", "Python", "Hackathon", "Typescript"],
+    liveUrl: null,
+    repoUrl: "https://devpost.com/software/rentescrow",
+    imagePlaceholder: "Robotic Arm",
+    imageSrc: rentEscrow,
   }
 ];
 
