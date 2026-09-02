@@ -5,6 +5,7 @@ import agentLab from "@/app/assets/agent_lab.jpg";
 import roboticArm from "@/app/assets/robotic_arm.jpg";
 import thisPortfolio from "@/app/assets/this_portfolio.png";
 import rentEscrow from "@/app/assets/rentescrow.png"
+import snakecm from "@/app/assets/snakecm.webp"
 
 type Project = {
   title: string;
@@ -80,6 +81,16 @@ const projects: Project[] = [
     repoUrl: "https://devpost.com/software/rentescrow",
     imagePlaceholder: "Robotic Arm",
     imageSrc: rentEscrow,
+  },
+  {
+    title: "snAkeCM",
+    description:
+      "In this project, we built our own version of the classic Snake game using Python. However, rather than simply recreating Snake, we’re challenging ourselves to add new, member-suggested twists like walls that switch between being barriers and open paths to make the game more interesting.",
+    tags: ["Game Development", "Pygame", "Python"],
+    liveUrl: null,
+    repoUrl: "https://github.com/acmatusf/Spring-2025-ACM-Project-Hub",
+    imagePlaceholder: "snAkeCM",
+    imageSrc: snakecm,
   }
 ];
 
