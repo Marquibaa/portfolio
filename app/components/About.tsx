@@ -79,7 +79,7 @@ export default function About() {
               }}
             >
               <p>
-                I'm Gabriel, a CS student at{" "}
+                I&apos;m Gabriel, a CS student at{" "}
                 <strong style={{ color: "var(--color-ink)", fontWeight: 700 }}>
                   USF
                 </strong>{" "}
@@ -97,7 +97,7 @@ export default function About() {
                 It was a lot. And a lot of fun.
               </p>
               <p>
-                On campus I run tech for SHPE USF and help put together Hackabull, Tampa's
+                On campus I run tech for SHPE USF and help put together Hackabull, Tampa&apos;s
                 biggest student hackathon. I like teaching, I care about clean code, and
                 I think most things worth doing are worth shipping quickly.
               </p>
