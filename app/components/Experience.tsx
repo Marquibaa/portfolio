@@ -12,6 +12,17 @@ type ExperienceItem = {
 
 const experiences: ExperienceItem[] = [
   {
+    company: "University of South Florida",
+    role: "Events Crew",
+    period: "Nov 2026 – Present",
+    location: "Tampa, FL",
+    bullets: [
+      "Follow setup sheets to arrange furniture for each event and reset rooms afterward.",
+      "Handle on-site requests from organizers and attendees, resolving logistical issues during events.",
+    ],
+    tags: ["Event Setup", "Logistics", "On-site Support"],
+  },
+  {
     company: "BTG Pactual",
     role: "Summer Tech Intern",
     period: "Jun 2026 – Aug 2026",
@@ -55,11 +66,11 @@ const projects: ExperienceItem[] = [
 function ExperienceCard({ item }: { item: ExperienceItem }) {
   return (
     <article
+      className="p-(--space-xl)! md:p-(--space-xxl)!"
       style={{
         background: "var(--color-canvas)",
         borderRadius: "var(--radius-xxxl)",
         border: "1px solid var(--color-hairline-soft)",
-        padding: "var(--space-xxl)",
         transition: "box-shadow 0.2s",
       }}
       onMouseEnter={(e) => {
@@ -71,6 +82,7 @@ function ExperienceCard({ item }: { item: ExperienceItem }) {
     >
       {/* Header */}
       <div
+        className="flex-col md:flex-row"
         style={{
           display: "flex",
           justifyContent: "space-between",
@@ -98,7 +110,7 @@ function ExperienceCard({ item }: { item: ExperienceItem }) {
             {item.role}
           </p>
         </div>
-        <div style={{ textAlign: "right" }}>
+        <div className="md:text-right">
           <p
             style={{
               fontFamily: "var(--font-mono)",
@@ -210,7 +222,7 @@ export default function Experience() {
             marginBottom: "var(--space-section)",
           }}
         >
-          Where I've worked
+          Where I&apos;ve worked
         </h2>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-base)", marginBottom: "var(--space-section)" }}>

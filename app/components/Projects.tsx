@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import spotAtWork from "@/app/assets/spotatwork.png";
 import agentLab from "@/app/assets/agent_lab.jpg";
 import roboticArm from "@/app/assets/robotic_arm.jpg";
 import thisPortfolio from "@/app/assets/this_portfolio.png";
@@ -14,12 +15,24 @@ type Project = {
   liveUrl: string | null;
   repoUrl: string | null;
   imagePlaceholder: string;
+  imageAlt?: string;
   imageUrl?: string;
   imageSrc?: Parameters<typeof Image>[0]["src"];
   imageContain?: boolean;
 };
 
 const projects: Project[] = [
+  {
+    title: "spotat.work",
+    description:
+      "At Knight Hacks 2026, my team built a dashboard for NextEra’s Spot challenge. Operators can replay simulated inspections, trace alerts to sensors on a 3D model of Spot, and see what to check next.",
+    tags: ["Hackathon", "React", "Three.js", "FastAPI", "scikit-learn"],
+    liveUrl: "https://spotat.work/",
+    repoUrl: "https://github.com/Monisha-Repos/spot-mission-dashboard",
+    imagePlaceholder: "spotat.work",
+    imageAlt: "3D model of Spot with its inspection camera and lidar scanner",
+    imageSrc: spotAtWork,
+  },
   {
     title: "Agent Laboratory",
     description:
@@ -120,7 +133,9 @@ function ProjectCard({ project }: { project: Project }) {
       {/* Image area — card-feature-photo pattern */}
       <div
         style={{
-          height: "200px",
+          width: "100%",
+          minHeight: "200px",
+          aspectRatio: "16 / 9",
           background: "var(--color-surface-soft)",
           display: "flex",
           alignItems: "center",
@@ -132,10 +147,10 @@ function ProjectCard({ project }: { project: Project }) {
         {project.imageSrc || project.imageUrl ? (
           <Image
             src={project.imageSrc ?? project.imageUrl!}
-            alt={project.title}
+            alt={project.imageAlt ?? project.title}
             fill
             style={{ objectFit: project.imageContain ? "contain" : "cover", padding: project.imageContain ? "24px" : undefined }}
-            sizes="400px"
+            sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1023px) 46vw, (max-width: 1279px) 31vw, 302px"
           />
         ) : (
           <>
@@ -180,8 +195,8 @@ function ProjectCard({ project }: { project: Project }) {
 
       {/* Content */}
       <div
+        className="p-(--space-xl)! md:p-(--space-xxl)!"
         style={{
-          padding: "var(--space-xxl)",
           display: "flex",
           flexDirection: "column",
           flex: 1,
@@ -233,10 +248,11 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
 
         {/* Links row */}
-        <div style={{ display: "flex", gap: "var(--space-md)", borderTop: "1px solid var(--color-hairline-soft)", paddingTop: "var(--space-lg)" }}>
+        <div className="max-md:[&>a]:min-h-11" style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-md)", borderTop: "1px solid var(--color-hairline-soft)", paddingTop: "var(--space-lg)" }}>
           {project.repoUrl ? (
             <a
               href={project.repoUrl}
+              aria-label={`View code for ${project.title}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -275,6 +291,7 @@ function ProjectCard({ project }: { project: Project }) {
           {project.liveUrl && (
             <a
               href={project.liveUrl}
+              aria-label={`Live demo of ${project.title}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -293,7 +310,7 @@ function ProjectCard({ project }: { project: Project }) {
                 <polyline points="15 3 21 3 21 9" />
                 <line x1="10" y1="14" x2="21" y2="3" />
               </svg>
-              Live
+              Live demo
             </a>
           )}
         </div>
@@ -345,7 +362,7 @@ export default function Projects() {
               color: "var(--color-ink-deep)",
             }}
           >
-            Things I've built
+            Things I&apos;ve built
           </h2>
           <a
             href="https://github.com/Marquibaa"
@@ -377,11 +394,8 @@ export default function Projects() {
         </div>
 
         <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-            gap: "var(--space-xl)",
-          }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          style={{ gap: "var(--space-xl)" }}
         >
           {projects.map((p) => (
             <ProjectCard key={p.title} project={p} />

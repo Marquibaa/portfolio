@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 
 export default function Hero() {
@@ -86,7 +84,7 @@ export default function Hero() {
               marginBottom: "var(--space-xl)",
             }}
           >
-            Hi, I'm Gabriel
+            Hi, I&apos;m Gabriel
             <span style={{ color: "var(--color-primary)" }}>.</span>
             <br />
             I build things
@@ -119,61 +117,19 @@ export default function Hero() {
             in São Paulo building AI tools, dashboards, and internal platforms with a small team of interns.
           </p>
 
-          {/* Dual CTA — Meta's hero dual-CTA pattern */}
-          <div style={{ display: "flex", gap: "var(--space-md)", flexWrap: "wrap" }}>
-            {/* Primary black pill */}
-            <a
-              href="#projects"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "var(--space-xs)",
-                padding: "14px 30px",
-                borderRadius: "var(--radius-full)",
-                background: "var(--color-ink-button)",
-                color: "var(--color-on-ink-button)",
-                textDecoration: "none",
-                fontSize: "0.875rem",
-                fontWeight: 700,
-                letterSpacing: "-0.14px",
-                transition: "background 0.15s",
-              }}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "var(--color-charcoal)")}
-              onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "var(--color-ink-button)")}
-            >
+          <div className="hero-actions">
+            <a href="#projects" className="hero-primary">
               View my work
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
-
-            {/* Secondary outlined pill */}
-            <a
-              href="#contact"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                padding: "12px 28px",
-                borderRadius: "var(--radius-full)",
-                border: "2px solid var(--color-ink-deep)",
-                background: "transparent",
-                color: "var(--color-ink-deep)",
-                textDecoration: "none",
-                fontSize: "0.875rem",
-                fontWeight: 700,
-                letterSpacing: "-0.14px",
-                transition: "background 0.15s",
-              }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget as HTMLElement;
-                el.style.background = "rgba(10,19,23,0.05)";
-              }}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget as HTMLElement;
-                el.style.background = "transparent";
-              }}
-            >
-              Get in touch
+            <a href="#contact">Get in touch</a>
+            <a href="/Gabriel-Resume.pdf" download="Gabriel-Marchiori-Resume.pdf">
+              Download resume
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+              </svg>
             </a>
           </div>
         </div>
@@ -230,7 +186,7 @@ export default function Hero() {
               height={24}
               style={{ objectFit: "contain", display: "block" }}
             />
-            <p style={{ fontSize: "0.7rem", color: "var(--color-steel)", lineHeight: 1.2, borderLeft: "1px solid var(--color-hairline)", paddingLeft: "var(--space-sm)" }}>Summer '26 Intern</p>
+            <p style={{ fontSize: "0.7rem", color: "var(--color-steel)", lineHeight: 1.2, borderLeft: "1px solid var(--color-hairline)", paddingLeft: "var(--space-sm)" }}>Summer &apos;26 Intern</p>
           </div>
 
 
@@ -238,6 +194,47 @@ export default function Hero() {
       </div>
 
       <style>{`
+        .hero-actions {
+          container-type: inline-size;
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--space-md);
+        }
+        .hero-actions a {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: var(--space-xs);
+          padding: 12px 28px;
+          border: 2px solid var(--color-ink-deep);
+          border-radius: var(--radius-full);
+          color: var(--color-ink-deep);
+          text-decoration: none;
+          font-size: 0.875rem;
+          font-weight: 700;
+          line-height: 1.43;
+          letter-spacing: -0.14px;
+          transition: background 0.15s;
+        }
+        .hero-actions a:hover { background: rgba(10,19,23,0.05); }
+        .hero-actions .hero-primary {
+          padding: 14px 30px;
+          border: 0;
+          color: var(--color-on-ink-button);
+          background: var(--color-ink-button);
+        }
+        .hero-actions .hero-primary:hover { background: var(--color-charcoal); }
+        .hero-actions a[download] {
+          padding: 10px 22px;
+          border-color: rgba(10,19,23,0.12);
+        }
+        @container (max-width: 550px) {
+          .hero-actions a:not([download]) {
+            flex: 1 0 auto;
+            padding-inline: var(--space-base);
+          }
+          .hero-actions a[download] { flex-basis: 100%; }
+        }
         @media (max-width: 768px) {
           .hero-grid {
             grid-template-columns: 1fr !important;

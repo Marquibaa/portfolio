@@ -109,32 +109,6 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Resume CTA — cobalt pill (buy-cta pattern) */}
-        <a
-          href="/Gabriel-Resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="nav-desktop"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            padding: "10px 22px",
-            borderRadius: "var(--radius-full)",
-            background: "var(--color-primary)",
-            color: "var(--color-on-primary)",
-            textDecoration: "none",
-            fontSize: "0.875rem",
-            fontWeight: 700,
-            letterSpacing: "-0.14px",
-            flexShrink: 0,
-            transition: "background 0.15s",
-          }}
-          onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "var(--color-primary-deep)")}
-          onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "var(--color-primary)")}
-        >
-          Resume
-        </a>
-
         {/* Mobile hamburger */}
         <button
           className="nav-mobile-btn"
@@ -199,26 +173,6 @@ export default function Navbar() {
                 </a>
               </li>
             ))}
-            <li style={{ marginTop: "var(--space-md)" }}>
-              <a
-                href="/Gabriel-Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMenuOpen(false)}
-                style={{
-                  display: "inline-flex",
-                  padding: "12px 28px",
-                  borderRadius: "var(--radius-full)",
-                  background: "var(--color-primary)",
-                  color: "var(--color-on-primary)",
-                  textDecoration: "none",
-                  fontSize: "0.875rem",
-                  fontWeight: 700,
-                }}
-              >
-                Resume
-              </a>
-            </li>
           </ul>
         </div>
       )}

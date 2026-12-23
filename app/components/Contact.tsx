@@ -107,8 +107,8 @@ export default function Contact() {
                 marginBottom: "var(--space-xxxl)",
               }}
             >
-              Whether it's an internship, a side project, or just swapping ideas about
-              AI, I'm always down to talk. Shoot me a message.
+              Whether it&apos;s an internship, a side project, or just swapping ideas about
+              AI, I&apos;m always down to talk. Shoot me a message.
             </p>
 
             {/* Cobalt buy-CTA pill */}
@@ -139,7 +139,7 @@ export default function Contact() {
           </div>
 
           {/* Right — social card tiles */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-md)" }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: "var(--space-md)" }}>
             {socials.map((s) => (
               <a
                 key={s.label}
